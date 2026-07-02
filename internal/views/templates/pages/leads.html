@@ -1,0 +1,42 @@
+{{define "content"}}
+<div class="flex items-center justify-between">
+  <div>
+    <h1 class="text-xl font-semibold tracking-tight">Leads</h1>
+    <p class="mt-1 text-sm text-slate-500">Search, filter, and keep every lead moving.</p>
+  </div>
+  <a href="/leads/new" class="btn-secondary">Add manually</a>
+</div>
+
+<form class="card mt-6 flex flex-wrap items-center gap-3 p-4"
+      hx-get="/leads" hx-trigger="input changed delay:300ms, submit" hx-target="#leads-table"
+      hx-swap="outerHTML" hx-push-url="true" hx-indicator="#filter-spinner">
+  <div class="relative min-w-56 flex-1">
+    <svg class="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+    <input type="search" name="q" value="{{.Data.Filter.Query}}" placeholder="Search name, email, phone, service…"
+           class="input pl-9" autocomplete="off">
+  </div>
+  <select name="status" class="input w-auto">
+    <option value="">All statuses</option>
+    {{$f := .Data.Filter}}
+    {{range statuses}}<option value="{{.}}" {{if eq . $f.Status}}selected{{end}}>{{statusLabel .}}</option>{{end}}
+  </select>
+  <select name="urgency" class="input w-auto">
+    <option value="">All urgency</option>
+    {{range urgencies}}<option value="{{.}}" {{if eq . $f.Urgency}}selected{{end}}>{{urgencyLabel .}}</option>{{end}}
+  </select>
+  <select name="source" class="input w-auto">
+    <option value="">All sources</option>
+    {{range sources}}<option value="{{.}}" {{if eq . $f.Source}}selected{{end}}>{{sourceLabel .}}</option>{{end}}
+  </select>
+  <select name="sort" class="input w-auto">
+    <option value="newest" {{if eq $f.Sort "newest"}}selected{{end}}>Newest first</option>
+    <option value="oldest" {{if eq $f.Sort "oldest"}}selected{{end}}>Oldest first</option>
+    <option value="followup" {{if eq $f.Sort "followup"}}selected{{end}}>Follow-up due</option>
+  </select>
+  <span id="filter-spinner" class="htmx-indicator">
+    <svg class="h-4 w-4 animate-spin text-blue-600" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg>
+  </span>
+</form>
+
+{{template "leads_table" .Data.Table}}
+{{end}}

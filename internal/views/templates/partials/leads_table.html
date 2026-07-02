@@ -1,0 +1,40 @@
+{{define "leads_table"}}
+<div id="leads-table" class="card mt-4 overflow-hidden">
+  {{if .Leads}}
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="border-b border-slate-200 bg-slate-50 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
+          <th class="px-5 py-3">Name</th>
+          <th class="px-5 py-3">Service</th>
+          <th class="px-5 py-3">Status</th>
+          <th class="px-5 py-3">Urgency</th>
+          <th class="px-5 py-3">Created</th>
+          <th class="px-5 py-3">Last contact</th>
+          <th class="px-5 py-3">Next follow-up</th>
+          <th class="px-5 py-3"><span class="sr-only">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {{range .Leads}}{{template "lead_row" .}}{{end}}
+      </tbody>
+    </table>
+  </div>
+  <div class="border-t border-slate-100 px-5 py-3 text-xs text-slate-400">
+    {{len .Leads}} {{if eq (len .Leads) 1}}lead{{else}}leads{{end}}
+  </div>
+  {{else}}
+  <div class="p-12 text-center">
+    {{if .Filtered}}
+    <h3 class="text-sm font-semibold text-slate-900">No leads match your filters</h3>
+    <p class="mt-1 text-sm text-slate-500">Try clearing the search or picking different filters.</p>
+    <a href="/leads" class="btn-secondary mt-4">Clear filters</a>
+    {{else}}
+    <h3 class="text-sm font-semibold text-slate-900">No leads yet</h3>
+    <p class="mx-auto mt-1 max-w-sm text-sm text-slate-500">Share your public quote form with customers, or add your first lead manually.</p>
+    <a href="/leads/new" class="btn-primary mt-4">Add a lead</a>
+    {{end}}
+  </div>
+  {{end}}
+</div>
+{{end}}

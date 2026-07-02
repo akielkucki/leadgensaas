@@ -1,0 +1,17 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="h-full text-slate-900 antialiased">
+<div class="mx-auto flex min-h-full max-w-2xl flex-col px-4 py-10 sm:py-16">
+  {{template "content" .}}
+  <p class="mt-10 text-center text-xs text-slate-400">Powered by LeadLine</p>
+</div>
+</body>
+</html>
+{{end}}

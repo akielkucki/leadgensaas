@@ -1,0 +1,13 @@
+{{define "content"}}
+<div class="card mx-auto mt-10 max-w-md p-10 text-center">
+  <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-50">
+    <svg class="h-7 w-7 text-green-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+  </div>
+  <h1 class="mt-5 text-xl font-semibold tracking-tight">Request received!</h1>
+  <p class="mt-3 text-sm leading-relaxed text-slate-500">
+    Thanks{{with .Data.Name}}, {{.}}{{end}}. <span class="font-medium text-slate-700">{{.Data.C.BusinessName}}</span>
+    has your request and will reach out shortly{{if .Data.C.ServiceArea}} — usually the same day{{end}}.
+  </p>
+  <a href="/c/{{.Data.C.Slug}}/quote" class="btn-secondary mt-6">Submit another request</a>
+</div>
+{{end}}

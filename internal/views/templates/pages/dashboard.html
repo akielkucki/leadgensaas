@@ -1,0 +1,99 @@
+{{define "content"}}
+<div>
+  <h1 class="text-xl font-semibold tracking-tight">Dashboard</h1>
+  <p class="mt-1 text-sm text-slate-500">What's happening with your leads today.</p>
+</div>
+
+{{if eq .Data.Stats.Total 0}}
+<div class="card mt-8 p-10 text-center">
+  <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-50">
+    <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+  </div>
+  <h2 class="mt-4 text-base font-semibold">No leads yet</h2>
+  <p class="mx-auto mt-2 max-w-md text-sm text-slate-500">
+    Share your public quote form so customers can request quotes, or add a lead manually.
+  </p>
+  <div class="mx-auto mt-5 max-w-md">
+    <input type="text" readonly value="{{.Data.QuoteURL}}" onclick="this.select()" class="input text-center text-slate-600">
+  </div>
+  <div class="mt-5 flex items-center justify-center gap-3">
+    <a href="/c/{{.Contractor.Slug}}/quote" target="_blank" class="btn-secondary">Preview form</a>
+    <a href="/leads/new" class="btn-primary">Add a lead</a>
+  </div>
+</div>
+{{else}}
+
+<div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
+  <div class="card px-5 py-4">
+    <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Total leads</p>
+    <p class="mt-2 text-2xl font-semibold tabular-nums">{{.Data.Stats.Total}}</p>
+  </div>
+  <div class="card px-5 py-4">
+    <p class="text-xs font-medium uppercase tracking-wide text-slate-500">New</p>
+    <p class="mt-2 text-2xl font-semibold tabular-nums text-blue-600">{{.Data.Stats.New}}</p>
+  </div>
+  <div class="card px-5 py-4">
+    <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Quoted</p>
+    <p class="mt-2 text-2xl font-semibold tabular-nums text-amber-600">{{.Data.Stats.Quoted}}</p>
+  </div>
+  <div class="card px-5 py-4">
+    <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Booked</p>
+    <p class="mt-2 text-2xl font-semibold tabular-nums text-green-600">{{.Data.Stats.Booked}}</p>
+  </div>
+  <div class="card px-5 py-4">
+    <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Lost</p>
+    <p class="mt-2 text-2xl font-semibold tabular-nums text-slate-400">{{.Data.Stats.Lost}}</p>
+  </div>
+  <div class="card px-5 py-4 {{if gt .Data.Stats.DueToday 0}}ring-2 ring-blue-500/20{{end}}">
+    <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Due today</p>
+    <p class="mt-2 text-2xl font-semibold tabular-nums {{if gt .Data.Stats.DueToday 0}}text-blue-600{{end}}">{{.Data.Stats.DueToday}}</p>
+  </div>
+</div>
+
+<div class="mt-8 grid gap-6 lg:grid-cols-2">
+  <div class="card p-6">
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-semibold">Follow-ups due today</h2>
+      <a href="/leads?sort=followup" class="text-xs font-medium text-blue-600 hover:text-blue-700">View all leads →</a>
+    </div>
+    {{if .Data.Due}}
+    <ul class="mt-4 divide-y divide-slate-100">
+      {{range .Data.Due}}
+      <li class="py-3 first:pt-0 last:pb-0">
+        <div class="flex items-baseline justify-between gap-3">
+          <a href="/leads/{{.LeadID}}" class="text-sm font-medium text-slate-900 hover:text-blue-600">{{.LeadName}}</a>
+          <span class="whitespace-nowrap text-xs text-amber-600">{{timeago .ScheduledFor}}</span>
+        </div>
+        <p class="mt-1 truncate text-xs text-slate-500">{{.MessageBody}}</p>
+      </li>
+      {{end}}
+    </ul>
+    {{else}}
+    <p class="mt-4 text-sm text-slate-400">Nothing due today. You're all caught up.</p>
+    {{end}}
+  </div>
+
+  <div class="card p-6">
+    <h2 class="text-sm font-semibold">Recent activity</h2>
+    {{if .Data.Recent}}
+    <ol class="mt-4 space-y-4">
+      {{range .Data.Recent}}
+      <li class="flex gap-3">
+        <div class="mt-1.5 h-2 w-2 shrink-0 rounded-full {{activityDot .Type}}"></div>
+        <div class="min-w-0">
+          <p class="text-sm text-slate-700">
+            <a href="/leads/{{.LeadID}}" class="font-medium text-slate-900 hover:text-blue-600">{{.LeadName}}</a>
+            <span class="text-slate-500">— {{if .Body}}{{.Body}}{{else}}{{activityLabel .Type}}{{end}}</span>
+          </p>
+          <p class="mt-0.5 text-xs text-slate-400">{{timeago .CreatedAt}}</p>
+        </div>
+      </li>
+      {{end}}
+    </ol>
+    {{else}}
+    <p class="mt-4 text-sm text-slate-400">No activity yet.</p>
+    {{end}}
+  </div>
+</div>
+{{end}}
+{{end}}

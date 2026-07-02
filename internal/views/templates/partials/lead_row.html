@@ -1,0 +1,25 @@
+{{define "lead_row"}}
+<tr class="hover:bg-slate-50/60">
+  <td class="px-5 py-3.5">
+    <a href="/leads/{{.ID}}" class="font-medium text-slate-900 hover:text-blue-600">{{.Name}}</a>
+    {{if .Phone}}<div class="mt-0.5 text-xs text-slate-400">{{.Phone}}</div>{{end}}
+  </td>
+  <td class="px-5 py-3.5 text-slate-600">{{if .Service}}{{.Service}}{{else}}<span class="text-slate-300">—</span>{{end}}</td>
+  <td class="px-5 py-3.5">
+    <select name="status" aria-label="Lead status"
+            hx-post="/leads/{{.ID}}/status" hx-vals='{"view":"row"}'
+            hx-target="closest tr" hx-swap="outerHTML" hx-disabled-elt="this"
+            class="cursor-pointer rounded-lg border border-slate-200 bg-white py-1 pl-2 pr-7 text-xs font-medium text-slate-700 focus:border-blue-500 focus:outline-none">
+      {{$current := .Status}}
+      {{range statuses}}<option value="{{.}}" {{if eq . $current}}selected{{end}}>{{statusLabel .}}</option>{{end}}
+    </select>
+  </td>
+  <td class="px-5 py-3.5"><span class="badge {{urgencyBadge .Urgency}}">{{urgencyLabel .Urgency}}</span></td>
+  <td class="whitespace-nowrap px-5 py-3.5 text-slate-500">{{timeago .CreatedAt}}</td>
+  <td class="whitespace-nowrap px-5 py-3.5 text-slate-500">{{if .LastContactedAt}}{{timeago (deref .LastContactedAt)}}{{else}}<span class="text-slate-300">never</span>{{end}}</td>
+  <td class="whitespace-nowrap px-5 py-3.5 {{if .NextFollowUpAt}}font-medium text-amber-600{{else}}text-slate-300{{end}}">{{if .NextFollowUpAt}}{{timeago (deref .NextFollowUpAt)}}{{else}}—{{end}}</td>
+  <td class="px-5 py-3.5 text-right">
+    <a href="/leads/{{.ID}}" class="text-xs font-medium text-blue-600 hover:text-blue-700">View →</a>
+  </td>
+</tr>
+{{end}}

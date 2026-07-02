@@ -1,0 +1,74 @@
+{{define "content"}}
+<div class="text-center">
+  <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">{{.Data.C.Trade}}</p>
+  <h1 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{{.Data.C.BusinessName}}</h1>
+  {{if .Data.C.ServiceArea}}<p class="mt-2 text-sm text-slate-500">Serving {{.Data.C.ServiceArea}}</p>{{end}}
+</div>
+
+<div class="card mt-8 p-6 sm:p-8">
+  <h2 class="text-base font-semibold">Request a free quote</h2>
+  <p class="mt-1 text-sm text-slate-500">Tell us what you need and we'll get back to you fast.</p>
+
+  {{if .Data.Errors}}
+  <div class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+    Please fix the highlighted fields below.
+  </div>
+  {{end}}
+
+  <form method="post" action="/c/{{.Data.C.Slug}}/quote" class="mt-6 space-y-5">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="name" class="label">Your name <span class="text-red-500">*</span></label>
+        <input id="name" name="name" type="text" required value="{{.Data.Form.name}}" class="input" placeholder="Jane Miller">
+        {{with .Data.Errors.name}}<p class="mt-1 text-xs text-red-600">{{.}}</p>{{end}}
+      </div>
+      <div>
+        <label for="phone" class="label">Phone</label>
+        <input id="phone" name="phone" type="tel" value="{{.Data.Form.phone}}" class="input" placeholder="(555) 010-2233">
+        {{with .Data.Errors.contact}}<p class="mt-1 text-xs text-red-600">{{.}}</p>{{end}}
+      </div>
+    </div>
+
+    <div>
+      <label for="email" class="label">Email</label>
+      <input id="email" name="email" type="email" value="{{.Data.Form.email}}" class="input" placeholder="jane@example.com">
+    </div>
+
+    <div>
+      <label for="service" class="label">What do you need? <span class="text-red-500">*</span></label>
+      <input id="service" name="service" type="text" required value="{{.Data.Form.service}}" class="input" placeholder="e.g. Replace 6 windows">
+      {{with .Data.Errors.service}}<p class="mt-1 text-xs text-red-600">{{.}}</p>{{end}}
+    </div>
+
+    <div>
+      <label for="description" class="label">Tell us more <span class="font-normal text-slate-400">(optional)</span></label>
+      <textarea id="description" name="description" rows="3" class="input" placeholder="Size of the job, timing, anything helpful…">{{.Data.Form.description}}</textarea>
+    </div>
+
+    <div>
+      <label for="address" class="label">Address or service location</label>
+      <input id="address" name="address" type="text" value="{{.Data.Form.address}}" class="input" placeholder="123 Main St, Springfield">
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="preferred_contact_method" class="label">How should we contact you?</label>
+        <select id="preferred_contact_method" name="preferred_contact_method" class="input">
+          {{$c := .Data.Form.preferred_contact_method}}
+          {{range contacts}}<option value="{{.}}" {{if eq . $c}}selected{{end}}>{{contactLabel .}}</option>{{end}}
+        </select>
+      </div>
+      <div>
+        <label for="urgency" class="label">How soon do you need this?</label>
+        <select id="urgency" name="urgency" class="input">
+          {{$u := .Data.Form.urgency}}
+          {{range urgencies}}<option value="{{.}}" {{if eq . $u}}selected{{end}}>{{urgencyLabel .}}</option>{{end}}
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-primary w-full py-2.5 text-base">Request my free quote</button>
+    <p class="text-center text-xs text-slate-400">No spam. We only use this to respond to your request.</p>
+  </form>
+</div>
+{{end}}

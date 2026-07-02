@@ -1,0 +1,84 @@
+{{define "content"}}
+<h1 class="text-xl font-semibold tracking-tight">Settings</h1>
+<p class="mt-1 text-sm text-slate-500">Your business profile and public quote form.</p>
+
+{{if .Data.Saved}}
+<div class="mt-5 flex max-w-2xl items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+  <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+  Settings saved.
+</div>
+{{end}}
+
+<div class="card mt-6 max-w-2xl p-6">
+  <h2 class="text-sm font-semibold">Your public quote form</h2>
+  <p class="mt-1 text-sm text-slate-500">Put this link on your website, Google Business Profile, and Facebook page. Every submission lands in your dashboard.</p>
+  <div class="mt-3 flex gap-2">
+    <input type="text" readonly value="{{.Data.QuoteURL}}" onclick="this.select()" class="input flex-1 bg-slate-50 text-slate-600">
+    <a href="/c/{{.Contractor.Slug}}/quote" target="_blank" class="btn-secondary shrink-0">Preview</a>
+  </div>
+</div>
+
+<div class="card mt-6 max-w-2xl p-8">
+  {{with .Data.Errors.general}}
+  <div class="mb-6 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{{.}}</div>
+  {{end}}
+
+  <form method="post" action="/settings" class="space-y-5">
+    <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="business_name" class="label">Business name <span class="text-red-500">*</span></label>
+        <input id="business_name" name="business_name" type="text" required value="{{.Contractor.BusinessName}}" class="input">
+        {{with .Data.Errors.business_name}}<p class="mt-1 text-xs text-red-600">{{.}}</p>{{end}}
+      </div>
+      <div>
+        <label for="owner_name" class="label">Owner name</label>
+        <input id="owner_name" name="owner_name" type="text" value="{{.Contractor.OwnerName}}" class="input">
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="email" class="label">Business email</label>
+        <input id="email" name="email" type="email" value="{{.Contractor.Email}}" class="input">
+        <p class="mt-1 text-xs text-slate-400">New-lead alerts go here.</p>
+      </div>
+      <div>
+        <label for="phone" class="label">Phone</label>
+        <input id="phone" name="phone" type="tel" value="{{.Contractor.Phone}}" class="input">
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="trade" class="label">Trade</label>
+        <select id="trade" name="trade" class="input">
+          {{$t := .Contractor.Trade}}
+          <option value="{{$t}}" selected>{{$t}}</option>
+          {{range trades}}{{if ne . $t}}<option value="{{.}}">{{.}}</option>{{end}}{{end}}
+        </select>
+      </div>
+      <div>
+        <label for="service_area" class="label">Service area</label>
+        <input id="service_area" name="service_area" type="text" value="{{.Contractor.ServiceArea}}" class="input" placeholder="Greater Philadelphia">
+      </div>
+    </div>
+
+    <div>
+      <label for="website_url" class="label">Website URL</label>
+      <input id="website_url" name="website_url" type="url" value="{{.Contractor.WebsiteURL}}" class="input" placeholder="https://yourcompany.com">
+    </div>
+
+    <div>
+      <label for="review_link" class="label">Review link</label>
+      <input id="review_link" name="review_link" type="url" value="{{.Contractor.ReviewLink}}" class="input" placeholder="https://g.page/r/your-business/review">
+      <p class="mt-1 text-xs text-slate-400">Sent to customers when you request a review after a completed job.</p>
+    </div>
+
+    <div class="pt-2">
+      <button type="submit" class="btn-primary">Save settings</button>
+    </div>
+  </form>
+</div>
+{{end}}

@@ -1,0 +1,21 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · LeadLine</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="h-full text-slate-900 antialiased">
+<div class="flex min-h-full flex-col items-center justify-center px-4 py-12">
+  <div class="mb-8 flex items-center gap-2.5">
+    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">L</div>
+    <span class="text-xl font-semibold tracking-tight">LeadLine</span>
+  </div>
+  {{template "content" .}}
+  <p class="mt-8 text-xs text-slate-400">Stop losing jobs to slow follow-up.</p>
+</div>
+</body>
+</html>
+{{end}}

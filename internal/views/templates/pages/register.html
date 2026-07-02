@@ -1,0 +1,64 @@
+{{define "content"}}
+<div class="card w-full max-w-lg p-8">
+  <h1 class="text-lg font-semibold">Create your account</h1>
+  <p class="mt-1 text-sm text-slate-500">Track every lead. Follow up on every quote.</p>
+
+  {{with .Data.Errors.general}}
+  <div class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{{.}}</div>
+  {{end}}
+
+  <form method="post" action="/register" class="mt-6 space-y-6">
+    <fieldset class="space-y-4">
+      <legend class="text-xs font-semibold uppercase tracking-wide text-slate-400">Your account</legend>
+      <div>
+        <label for="email" class="label">Email</label>
+        <input id="email" name="email" type="email" required value="{{.Data.Form.email}}" class="input" placeholder="you@company.com">
+        {{with .Data.Errors.email}}<p class="mt-1 text-xs text-red-600">{{.}}</p>{{end}}
+      </div>
+      <div>
+        <label for="password" class="label">Password</label>
+        <input id="password" name="password" type="password" required minlength="8" class="input" placeholder="At least 8 characters">
+        {{with .Data.Errors.password}}<p class="mt-1 text-xs text-red-600">{{.}}</p>{{end}}
+      </div>
+    </fieldset>
+
+    <fieldset class="space-y-4">
+      <legend class="text-xs font-semibold uppercase tracking-wide text-slate-400">Your business</legend>
+      <div>
+        <label for="business_name" class="label">Business name</label>
+        <input id="business_name" name="business_name" type="text" required value="{{.Data.Form.business_name}}" class="input" placeholder="Keystone Window Pros">
+        {{with .Data.Errors.business_name}}<p class="mt-1 text-xs text-red-600">{{.}}</p>{{end}}
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="owner_name" class="label">Owner name</label>
+          <input id="owner_name" name="owner_name" type="text" value="{{.Data.Form.owner_name}}" class="input" placeholder="Sam Carter">
+        </div>
+        <div>
+          <label for="phone" class="label">Phone</label>
+          <input id="phone" name="phone" type="tel" value="{{.Data.Form.phone}}" class="input" placeholder="(555) 234-1100">
+        </div>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="trade" class="label">Trade</label>
+          <select id="trade" name="trade" class="input">
+            {{$t := .Data.Form.trade}}
+            {{range trades}}<option value="{{.}}" {{if eq . $t}}selected{{end}}>{{.}}</option>{{end}}
+          </select>
+        </div>
+        <div>
+          <label for="service_area" class="label">Service area</label>
+          <input id="service_area" name="service_area" type="text" value="{{.Data.Form.service_area}}" class="input" placeholder="Greater Philadelphia">
+        </div>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn-primary w-full">Create account</button>
+  </form>
+
+  <p class="mt-6 text-center text-sm text-slate-500">
+    Already have an account? <a href="/login" class="font-medium text-blue-600 hover:text-blue-700">Sign in</a>
+  </p>
+</div>
+{{end}}

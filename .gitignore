@@ -1,0 +1,16 @@
+# Local environment & data
+.env
+.data/
+
+# Build artifacts
+/bin/
+*.exe
+
+# Editor
+.idea/
+.vscode/
+
+# Node (only used transiently for the Tailwind CLI)
+node_modules/
+package.json
+package-lock.json

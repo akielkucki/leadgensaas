@@ -1,0 +1,81 @@
+{{define "content"}}
+<a href="/leads" class="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-900">
+  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+  Back to leads
+</a>
+
+<h1 class="mt-3 text-xl font-semibold tracking-tight">Add a lead</h1>
+<p class="mt-1 text-sm text-slate-500">Log a lead that came in by phone, referral, or anywhere else.</p>
+
+<div class="card mt-6 max-w-2xl p-8">
+  {{with .Data.Errors.general}}
+  <div class="mb-6 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{{.}}</div>
+  {{end}}
+
+  <form method="post" action="/leads" class="space-y-5">
+    <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="name" class="label">Customer name <span class="text-red-500">*</span></label>
+        <input id="name" name="name" type="text" required value="{{.Data.Form.name}}" class="input" placeholder="Jane Miller">
+        {{with .Data.Errors.name}}<p class="mt-1 text-xs text-red-600">{{.}}</p>{{end}}
+      </div>
+      <div>
+        <label for="phone" class="label">Phone</label>
+        <input id="phone" name="phone" type="tel" value="{{.Data.Form.phone}}" class="input" placeholder="(555) 010-2233">
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="email" class="label">Email</label>
+        <input id="email" name="email" type="email" value="{{.Data.Form.email}}" class="input" placeholder="jane@example.com">
+      </div>
+      <div>
+        <label for="service" class="label">Service needed</label>
+        <input id="service" name="service" type="text" value="{{.Data.Form.service}}" class="input" placeholder="Window replacement">
+      </div>
+    </div>
+
+    <div>
+      <label for="description" class="label">Job description</label>
+      <textarea id="description" name="description" rows="3" class="input" placeholder="What does the customer need?">{{.Data.Form.description}}</textarea>
+    </div>
+
+    <div>
+      <label for="address" class="label">Address / service location</label>
+      <input id="address" name="address" type="text" value="{{.Data.Form.address}}" class="input" placeholder="123 Main St, Springfield">
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-3">
+      <div>
+        <label for="preferred_contact_method" class="label">Preferred contact</label>
+        <select id="preferred_contact_method" name="preferred_contact_method" class="input">
+          {{$c := .Data.Form.preferred_contact_method}}
+          {{range contacts}}<option value="{{.}}" {{if eq . $c}}selected{{end}}>{{contactLabel .}}</option>{{end}}
+        </select>
+      </div>
+      <div>
+        <label for="urgency" class="label">Urgency</label>
+        <select id="urgency" name="urgency" class="input">
+          {{$u := .Data.Form.urgency}}
+          {{range urgencies}}<option value="{{.}}" {{if eq . $u}}selected{{end}}>{{urgencyLabel .}}</option>{{end}}
+        </select>
+      </div>
+      <div>
+        <label for="source" class="label">Source</label>
+        <select id="source" name="source" class="input">
+          {{$s := .Data.Form.source}}
+          {{range sources}}<option value="{{.}}" {{if eq . $s}}selected{{end}}>{{sourceLabel .}}</option>{{end}}
+        </select>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 pt-2">
+      <button type="submit" class="btn-primary">Save lead</button>
+      <a href="/leads" class="btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{{end}}
